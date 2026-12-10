@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# duplicate of b3rb_ros_line_follower/model.pt (the one setup.py installs)
+/model.pt
