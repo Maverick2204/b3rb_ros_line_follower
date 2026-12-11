@@ -3,7 +3,7 @@
 <package format="3">
   <name>b3rb_ros_line_follower</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Autonomous ambulance stack for the NXP B3RB buggy: camera lane following, YOLO sign-board routing, QR target confirmation and a LIDAR forward-path guard.</description>
   <maintainer email="ishit.choudhary@nxp.com">ishit</maintainer>
   <license>Apache-2.0</license>
 

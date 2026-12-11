@@ -109,7 +109,7 @@ class QRDetector(Node):
         OPTIMIZATION HINTS:
         - OpenCV has a built-in QR Code detector: cv2.QRCodeDetector().
         - Alternatively, you can use Pyzbar (a popular and robust library for barcode/QR code reading).
-        - Ensure to pre-process the image (e.g., convert to grayscale, thresholding, cropping to region 
+        - Ensure to pre-process the image (e.g., convert to grayscale, thresholding, cropping to region
           of interest where the building/QR board is expected to appear) to improve speed and reliability.
         """
         # --- Method 1: Using OpenCV Built-in QR Detector ---
@@ -133,6 +133,7 @@ class QRDetector(Node):
 
         return None
 
+
 def main(args=None):
     rclpy.init(args=args)
     node = QRDetector()
@@ -143,6 +144,7 @@ def main(args=None):
     finally:
         node.destroy_node()
         rclpy.shutdown()
+
 
 if __name__ == '__main__':
     main()

@@ -1,5 +1,33 @@
 # B3RB Autonomous Ambulance Buggy — `b3rb_ros_line_follower`
 
+[![CI](https://github.com/maverick2204/b3rb_ros_line_follower/actions/workflows/ci.yml/badge.svg)](https://github.com/maverick2204/b3rb_ros_line_follower/actions/workflows/ci.yml)
+![ROS 2 Humble](https://img.shields.io/badge/ROS_2-Humble-22314E?logo=ros&logoColor=white)
+![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-vision-5C3EE8?logo=opencv&logoColor=white)
+![YOLO](https://img.shields.io/badge/Ultralytics-YOLO-111F68)
+![License](https://img.shields.io/badge/License-Apache_2.0-blue)
+
+<!-- Add a demo here: a 10-20 s GIF of the buggy completing a pickup, e.g. ![demo](docs/demo.gif) -->
+
+## At a glance
+
+| | |
+|---|---|
+| **What** | A full autonomy stack for a robot ambulance: perception, planning, control and a server protocol, running as 5 cooperating ROS 2 nodes |
+| **Stack** | ROS 2 Humble · Python · OpenCV · Ultralytics YOLO · LIDAR · Mermaid-documented state machines |
+| **Scale** | ~2,500 lines of Python, rewritten from NXP's hackathon starter template |
+| **Mission** | The full `A → X → B → Y → C → Z → park` run in simulation, past cones, parked cars and fake hospitals <!-- add your real result: lap time, rank, score --> |
+
+**Engineering highlights**
+
+- **Vision without heavy ML where it isn't needed.** Lane edges come from contour geometry. A *fill-ratio* filter (lane line ≈ 0.04, cone ≈ 0.39) rejects obstacles that defeated an elongation filter.
+- **Multi-object sign parsing.** One YOLO pass reads a board with several letter-arrow pairs. Pairing is done spatially and restricted to the nearest board, which removed the flip-flopping readings that came from mixing boards.
+- **Reactive control instead of dead reckoning.** Two coupled state machines (turn and mission) steer from what the sensors see right now, so the stack works on any track layout.
+- **Safety by design.** A layered priority (manual > stopped > collision guard > lane follow), a single Joy publisher, a 1 s teleop deadman and disarm on SIGTERM/SIGHUP.
+- **Debugged from evidence.** [16 field bugs](#8-bugs-found-and-fixed) are each documented with the observation that exposed them and the fix.
+
+---
+
 A ROS 2 (Humble) package that drives an NXP **B3RB** buggy through a simulated city as an autonomous ambulance. It follows the road using camera lane edges, avoids obstacles with LIDAR, reads overhead sign boards with a YOLO model to choose which way to turn at each junction, scans QR codes to identify patient and hospital buildings, talks to the Municipality Server, and parks at the end of the mission.
 
 It began as NXP's hackathon starter template. Every node below has been rewritten, and the reasoning behind each fix is written in comments next to the code.
@@ -319,6 +347,14 @@ To run sign detection with debug images only, without publishing steering input:
 ros2 run b3rb_ros_line_follower detect --ros-args -p detection_enabled:=false
 ```
 
+**Tests** (no ROS install needed, since the ROS modules are stubbed):
+
+```bash
+pip install pytest flake8
+flake8 --max-line-length=140 b3rb_ros_line_follower test
+python -m pytest -v test
+```
+
 **Debugging**: view the `/debug_images/*` topics in Foxglove or `rqt_image_view`. The runner logs every state change with a tag: `[turn]`, `[lane keep]`, `[manual]`, `Entered target zone`, `Sent to server`, `Server acked`.
 
 ---
@@ -377,7 +413,7 @@ These are tagged `FIX n` / `BUG FIX` in the source, each with the observation th
 - The `cy` estimate is noisy from frame to frame. The streak and gate reduce this but can't make it fully repeatable.
 - LIDAR sector indices assume a particular scan layout (`angle_min` at the rear). Check them on new hardware.
 - Lane detection uses a fixed grayscale threshold of 25, tuned for the simulation's lighting. A real track would need HSV/LAB thresholding or adaptive thresholding.
-- No automated tests. Everything was validated in the simulator, using the logs and debug images.
+- Unit tests cover only the pure target-matching logic (`test/`, ROS stubbed, run in CI). Control behaviour was validated in the simulator, using the logs and debug images.
 
 ---
 

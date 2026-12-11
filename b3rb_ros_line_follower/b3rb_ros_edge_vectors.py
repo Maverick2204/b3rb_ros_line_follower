@@ -64,6 +64,7 @@ CONTOUR_MIN_AREA_PX = 6
 # a stale location once a line reappears (e.g. after a real turn).
 MAX_CONTINUITY_GAP_FRAMES = 5
 
+
 class EdgeVectorsPublisher(Node):
     """
     ROS 2 Node that processes raw camera images to detect the lane edges (left/right bounds).
@@ -164,7 +165,7 @@ class EdgeVectorsPublisher(Node):
         """
         Analyzes the binary threshold image and extracts left and right lane edge vectors.
         This uses basic contour finding and coordinates calculations.
-        
+
         You can optimize this algorithm or implement alternative methods here.
         """
         # Find contours around black edge stripes detected in the binary threshold image.
@@ -220,12 +221,12 @@ class EdgeVectorsPublisher(Node):
     def process_image_for_edge_vectors(self, image):
         """
         Applies basic preprocessing (Grayscale + Thresholding) and extracts lane vectors.
-        
+
         OPTIMIZATION HINTS:
         - White road with 2 black boundaries: Gray-level thresholding is highly sensitive to lighting.
           You can try converting the image to HSV or LAB color space to isolate the black lane boundaries
           more reliably under different lighting conditions.
-        - Inverse Perspective Mapping (IPM) / Perspective Warp: Transforming the image into a 
+        - Inverse Perspective Mapping (IPM) / Perspective Warp: Transforming the image into a
           "birds-eye view" before processing makes steering math linear and much easier to calculate.
         - Regions of Interest (ROI): Make sure to filter out the sky, horizon, or the buggy's own chassis
           to avoid spurious noise.
@@ -377,6 +378,7 @@ class EdgeVectorsPublisher(Node):
 
         self.publisher_edge_vectors.publish(vectors_message)
 
+
 def main(args=None):
     rclpy.init(args=args)
     node = EdgeVectorsPublisher()
@@ -387,6 +389,7 @@ def main(args=None):
     finally:
         node.destroy_node()
         rclpy.shutdown()
+
 
 if __name__ == '__main__':
     main()

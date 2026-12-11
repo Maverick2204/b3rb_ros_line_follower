@@ -513,9 +513,9 @@ class LineFollower(Node):
 
         # ------------------ Sign-directed contour following ------------------
         self.lane_keep_side = None              # None (centered) / "LEFT" / "RIGHT" - persists for
-                                                 # the rest of the current approach; reset wherever
-                                                 # mission_state (re)enters APPROACH_TARGET or
-                                                 # DRIVE_TO_PARKING (see LANE_KEEP_OFFSET_FRAC)
+        # the rest of the current approach; reset wherever
+        # mission_state (re)enters APPROACH_TARGET or
+        # DRIVE_TO_PARKING (see LANE_KEEP_OFFSET_FRAC)
         self._sign_candidate_letter = None      # letter+direction awaiting confirmation streak
         self._sign_candidate_direction = None
         self._sign_candidate_streak = 0
@@ -876,7 +876,7 @@ class LineFollower(Node):
             speed = min(speed, SPEED_APPROACH)
 
         self._smoothed_turn = (TURN_SMOOTHING_ALPHA * turn
-                                + (1 - TURN_SMOOTHING_ALPHA) * self._smoothed_turn)
+                               + (1 - TURN_SMOOTHING_ALPHA) * self._smoothed_turn)
         self.rover_move_manual_mode(speed, self._smoothed_turn)
 
     def _update_turn_phase(self, vector_count):
@@ -1413,6 +1413,7 @@ def main(args=None):
         node._publish_disarm()
         node.destroy_node()
         rclpy.shutdown()
+
 
 if __name__ == '__main__':
     main()

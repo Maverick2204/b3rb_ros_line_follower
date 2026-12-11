@@ -107,7 +107,8 @@ class ObjectRecognizer(Node):
     def __init__(self):
         super().__init__('object_recognizer')
 
-        self.declare_parameter('detection_enabled', True,
+        self.declare_parameter(
+            'detection_enabled', True,
             ParameterDescriptor(description=(
                 'Master switch. Defaults True now that real detections have '
                 'been confirmed correct via the logs / /sign_board_detection - '
@@ -197,7 +198,7 @@ class ObjectRecognizer(Node):
         try:
             self.model = YOLO(model_path)
             self.get_logger().info(f"Loaded YOLO model from {model_path}. "
-                                    f"Classes: {self.model.names}")
+                                   f"Classes: {self.model.names}")
         except Exception as e:
             self.get_logger().error(f"Failed to load YOLO model from {model_path}: {e}")
             self.model = None
@@ -436,6 +437,7 @@ def main(args=None):
     finally:
         node.destroy_node()
         rclpy.shutdown()
+
 
 if __name__ == '__main__':
     main()

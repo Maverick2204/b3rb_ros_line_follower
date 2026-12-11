@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: pip install flake8 pytest
+      - name: Lint
+        run: flake8 --max-line-length=140 b3rb_ros_line_follower test
+      - name: Unit tests (ROS stubbed)
+        run: python -m pytest -v test

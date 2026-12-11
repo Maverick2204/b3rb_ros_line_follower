@@ -22,7 +22,7 @@ setup(
     zip_safe=True,
     maintainer='Ishit',
     maintainer_email='ishit.choudhary@nxp.com',
-    description='ROS 2 line follower application package for B3RB',
+    description='Autonomous ambulance stack for the NXP B3RB buggy (ROS 2)',
     license='Apache-2.0',
     tests_require=['pytest'],
     entry_points={
